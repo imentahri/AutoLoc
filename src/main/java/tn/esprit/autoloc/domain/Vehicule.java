@@ -42,9 +42,6 @@ public class Vehicule {
     @ManyToOne
     Agence agence;
 
-    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
-    private Set<Maintenance> maintenances;
-
     @OneToMany(mappedBy = "vehicule")
     private Set<Reservation> reservations;
 

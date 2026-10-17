@@ -3,7 +3,8 @@ package tn.esprit.autoloc.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.domain.Employe;
 
 @Repository
-public interface EmployeeRepository extends JpaRepository<Client,Long> {
+public interface EmployeeRepository extends JpaRepository<Employe,Long> {
 }
