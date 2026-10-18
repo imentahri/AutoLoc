@@ -12,7 +12,7 @@ import java.util.Set;
 public class Agence {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long idAgence;
+    private Long idAgence;
 
     @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     private Set<Employe> employes;

@@ -16,7 +16,7 @@ import java.util.Set;
 public class Vehicule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long idVehicule;
+    private Long idVehicule;
 
 
     @Column(nullable = false, unique = true, length = 20)

@@ -15,7 +15,7 @@ public class EmployeServiceImpl implements IEmployee {
 
     @Override
     public Employe create(Employe employe) {
-        if (employe.getIdEmploye() != 0) {
+        if (employe.getIdEmploye() != null) {
             throw new IllegalArgumentException(
                     "Un nouvel employé ne doit pas avoir d'identifiant");
         }

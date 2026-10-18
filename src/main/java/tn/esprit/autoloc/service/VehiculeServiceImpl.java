@@ -16,7 +16,7 @@ public class VehiculeServiceImpl implements IVehicule {
 
     @Override
     public Vehicule create(Vehicule vehicule) {
-        if (vehicule.getIdVehicule() != 0) {
+        if (vehicule.getIdVehicule() != null) {
             throw new IllegalArgumentException(
                     "Un nouveau véhicule ne doit pas avoir d'identifiant");
         }
