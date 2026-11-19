@@ -5,6 +5,7 @@ import lombok.*;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -14,6 +15,8 @@ import java.util.Set;
 @ToString
 @NoArgsConstructor
 public class Vehicule {
+
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idVehicule;
@@ -46,6 +49,5 @@ public class Vehicule {
     private Set<Reservation> reservations;
 
     @ManyToMany(cascade = CascadeType.ALL)
-    private Set<Equipement> equipements;
-
+    private Set<Equipement> equipements = new HashSet<>();
 }

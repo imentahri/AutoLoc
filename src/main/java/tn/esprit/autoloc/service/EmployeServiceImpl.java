@@ -3,8 +3,11 @@ package tn.esprit.autoloc.service;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.EmployeeRepository;
 
 @Service
@@ -12,7 +15,7 @@ import tn.esprit.autoloc.repository.EmployeeRepository;
 public class EmployeServiceImpl implements IEmployee {
 
     private final EmployeeRepository employeRepository;
-
+    private final AgenceRepository agenceRepository;
     @Override
     public Employe create(Employe employe) {
         if (employe.getIdEmploye() != null) {
@@ -59,5 +62,27 @@ public class EmployeServiceImpl implements IEmployee {
         if (employe.getRole() == null) {
             throw new IllegalArgumentException("Le rôle de l'employé est obligatoire");
         }
+    }
+
+    @Override
+    @Transactional
+    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+        Employe employe = findById(idEmploye);
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
+        if (employe.getAgence() != null) {
+            throw new IllegalArgumentException(
+                    "L'employé appartient déjà à une agence : le désaffecter d'abord");
+        }
+        employe.setAgence(agence);
+        return employeRepository.save(employe);
+    }
+
+    @Override
+    @Transactional
+    public Employe desaffecterEmploye(Long idEmploye) {
+        Employe employe = findById(idEmploye);
+        employe.setAgence(null);
+        return employeRepository.save(employe);
     }
 }
