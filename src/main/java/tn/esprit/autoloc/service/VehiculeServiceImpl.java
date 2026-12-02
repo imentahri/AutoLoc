@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.AgenceRepository;
@@ -101,4 +102,10 @@ public class VehiculeServiceImpl implements IVehicule {
         vehicule.getEquipements().remove(equipement);
         return vehiculeRepository.save(vehicule);
     }
+
+    public List<Vehicule> getByMarque(String marque) { return vehiculeRepository.findByMarque(marque); }
+    public List<Vehicule> getByMarqueContaining(String chaine) { return vehiculeRepository.findByMarqueContaining(chaine); }
+    public List<Vehicule> getByTarifSup(BigDecimal tarif) { return vehiculeRepository.findByTarifJournalierGreaterThan(tarif); }
+    public List<Vehicule> getByMarqueEtStatut(String marque, StatutVehicule statut) { return vehiculeRepository.findByMarqueAndStatut(marque, statut); }
+    public List<Vehicule> getDisponiblesTriesParTarif() { return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE); }
 }

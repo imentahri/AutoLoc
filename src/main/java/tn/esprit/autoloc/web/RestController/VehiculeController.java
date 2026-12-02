@@ -5,10 +5,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehicule;
 
@@ -86,5 +89,31 @@ public class VehiculeController {
     @DeleteMapping("/{idVehicule}/equipements/{idEquipement}")
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+
+    @GetMapping("/marque/{marque}")                    // 1
+    public List<Vehicule> parMarque(@PathVariable String marque) {
+        return vehiculeService.getByMarque(marque);
+    }
+
+    @GetMapping("/marque-contient")                    // 5
+    public List<Vehicule> marqueContient(@RequestParam String chaine) {
+        return vehiculeService.getByMarqueContaining(chaine);
+    }
+
+    @GetMapping("/tarif-sup")                          // 8
+    public List<Vehicule> tarifSup(@RequestParam BigDecimal tarif) {
+        return vehiculeService.getByTarifSup(tarif);
+    }
+
+    @GetMapping("/marque-statut")                      // 11
+    public List<Vehicule> marqueEtStatut(@RequestParam String marque, @RequestParam StatutVehicule statut) {
+        return vehiculeService.getByMarqueEtStatut(marque, statut);
+    }
+
+    @GetMapping("/disponibles-tri-tarif")              // 17
+    public List<Vehicule> disponiblesTries() {
+        return vehiculeService.getDisponiblesTriesParTarif();
     }
 }

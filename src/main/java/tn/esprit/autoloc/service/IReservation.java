@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.web.dto.ReservationResponsseDto;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservation {
@@ -14,4 +15,5 @@ public interface IReservation {
     List<ReservationResponsseDto> getAllReservations();
     List<ReservationResponsseDto> getReservationsByClient(Long idClient);
 
+    List<Reservation> getByDateDebutApres(LocalDate date);
 }

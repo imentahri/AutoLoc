@@ -5,8 +5,11 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
@@ -79,5 +82,11 @@ public class ReservationController {
     @GetMapping("/client/{idClient}")
     public List<ReservationResponsseDto> getByClient(@PathVariable Long idClient) {
         return reservationService.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/debut-apres")                        // 14
+    public List<Reservation> debutApres(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getByDateDebutApres(date);
     }
 }
