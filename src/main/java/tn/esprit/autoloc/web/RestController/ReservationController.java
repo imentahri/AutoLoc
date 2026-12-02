@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservation;
+import tn.esprit.autoloc.web.dto.ReservationResponsseDto;
 
 @RestController
 @RequestMapping("/reservations")
@@ -20,7 +21,7 @@ public class ReservationController {
 
     private final IReservation reservationService;
 
-    @Operation(summary = "Lister les réservations")
+    /*@Operation(summary = "Lister les réservations")
     @GetMapping
     public List<Reservation> findAll() {
         return reservationService.findAll();
@@ -34,7 +35,7 @@ public class ReservationController {
     @GetMapping("/{id}")
     public Reservation findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return reservationService.findById(id);
-    }
+    }*/
 
     @Operation(summary = "Créer une réservation")
     @ApiResponses({
@@ -68,5 +69,15 @@ public class ReservationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+
+    @GetMapping
+    public List<ReservationResponsseDto> getAll() {
+        return reservationService.getAllReservations();
+    }
+
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponsseDto> getByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
     }
 }

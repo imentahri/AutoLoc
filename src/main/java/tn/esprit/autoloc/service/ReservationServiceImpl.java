@@ -3,15 +3,18 @@ package tn.esprit.autoloc.service;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.ResrvationRepository;
+import tn.esprit.autoloc.web.dto.ReservationResponsseDto;
 
 @Service
 @RequiredArgsConstructor
 public class ReservationServiceImpl implements IReservation {
 
     private final ResrvationRepository reservationRepository;
+    private final ReservationMapper reservationMapper;
 
     @Override
     public Reservation create(Reservation reservation) {
@@ -58,5 +61,18 @@ public class ReservationServiceImpl implements IReservation {
             throw new IllegalArgumentException(
                     "La date de fin doit être postérieure à la date de début");
         }
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponsseDto> getAllReservations() {
+        return reservationMapper.toDtoList(reservationRepository.findAll());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponsseDto> getReservationsByClient(Long idClient) {
+        return reservationMapper.toDtoList(
+                reservationRepository.findByClient_IdClient(idClient));
     }
 }

@@ -18,22 +18,22 @@ public class Client {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idClient;
 
-    @Column(nullable = false, length = 50)
+    @Column()
     private String nom;
 
-    @Column(nullable = false, length = 50)
+    @Column()
     private String prenom;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column()
     private String email;
 
-    @Column(length = 20)
+    @Column()
     private String telephone;
 
-    @Column(nullable = false, unique = true, length = 30)
+    @Column()
     private String numPermis;
 
-    @Column(nullable = false)
+    @Column()
     private LocalDate dateInscription;
 
     @OneToMany(mappedBy = "client")

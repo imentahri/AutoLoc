@@ -16,14 +16,14 @@ public class Reservation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idReservation;
 
-    @Column(nullable = false)
+    @Column()
     private LocalDate dateDebut;
 
-    @Column(nullable = false)
+    @Column()
     private LocalDate dateFin;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column()
     private StatutReservation statut;
 
     @ManyToOne
