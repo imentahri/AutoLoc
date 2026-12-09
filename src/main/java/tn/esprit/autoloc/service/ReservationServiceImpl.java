@@ -74,9 +74,14 @@ public class ReservationServiceImpl implements IReservation {
     @Transactional(readOnly = true)
     public List<ReservationResponsseDto> getReservationsByClient(Long idClient) {
         return reservationMapper.toDtoList(
-                reservationRepository.findByClient_IdClient(idClient));
+                reservationRepository.getReservationsByClient(idClient)); // requête JPQL
     }
 
     @Override
     public List<Reservation> getByDateDebutApres(LocalDate date) { return reservationRepository.findByDateDebutAfter(date); }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
+    }
 }

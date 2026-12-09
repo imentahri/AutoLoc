@@ -79,6 +79,7 @@ public class ReservationController {
         return reservationService.getAllReservations();
     }
 
+    @Operation(summary = "JPQL 2 - Réservations d'un client donné")
     @GetMapping("/client/{idClient}")
     public List<ReservationResponsseDto> getByClient(@PathVariable Long idClient) {
         return reservationService.getReservationsByClient(idClient);
@@ -88,5 +89,11 @@ public class ReservationController {
     public List<Reservation> debutApres(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationService.getByDateDebutApres(date);
+    }
+
+    @Operation(summary = "JPQL 4 - Nombre de réservations de chaque client")
+    @GetMapping("/count-by-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
     }
 }

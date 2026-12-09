@@ -108,4 +108,14 @@ public class VehiculeServiceImpl implements IVehicule {
     public List<Vehicule> getByTarifSup(BigDecimal tarif) { return vehiculeRepository.findByTarifJournalierGreaterThan(tarif); }
     public List<Vehicule> getByMarqueEtStatut(String marque, StatutVehicule statut) { return vehiculeRepository.findByMarqueAndStatut(marque, statut); }
     public List<Vehicule> getDisponiblesTriesParTarif() { return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE); }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 }

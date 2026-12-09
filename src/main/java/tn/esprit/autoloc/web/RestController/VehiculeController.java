@@ -116,4 +116,16 @@ public class VehiculeController {
     public List<Vehicule> disponiblesTries() {
         return vehiculeService.getDisponiblesTriesParTarif();
     }
+
+    @Operation(summary = "JPQL 1 - Véhicules d'une agence donnée")
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @Operation(summary = "JPQL 3 - Nombre de véhicules de chaque agence")
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }
